@@ -1,0 +1,27 @@
+# Virtual Environment
+venv/
+.venv/
+
+# Sensitive Information
+.env
+
+# Python Cache
+__pycache__/
+*.pyc
+
+# Testing
+.pytest_cache/
+.coverage
+.deepeval/
+.nicegui/
+
+# IDE
+.vscode/
+.idea/
+
+# Logs
+*.log
+
+# Local Storage
+storage/
+chroma_db/

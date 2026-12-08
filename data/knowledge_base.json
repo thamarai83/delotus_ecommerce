@@ -1,0 +1,51 @@
+[
+    {
+        "id": "KB001",
+        "category": "company",
+        "title": "About De Lotus Cosmetics",
+        "content": "De Lotus Cosmetics offers soaps, lip balms, serums and oils.",
+        "source": "Company Overview"
+    },
+    {
+        "id": "KB002",
+        "category": "products",
+        "title": "Product Categories",
+        "content": "The product catalog includes soaps, lip balms, serums, hair oils, face oils and body oils.",
+        "source": "Product Catalog"
+    },
+    {
+        "id": "KB003",
+        "category": "shopping",
+        "title": "Shopping Cart",
+        "content": "Customers can add products to their cart, update quantities, remove products and view the total amount before placing an order.",
+        "source": "Shopping Guide"
+    },
+    {
+        "id": "KB004",
+        "category": "orders",
+        "title": "Order History",
+        "content": "Customers can view their order number, order amount, creation date and current order status using My Orders.",
+        "source": "Order Guide"
+    },
+    {
+        "id": "KB005",
+        "category": "policy",
+        "title": "Return Policy",
+        "content": "The official return and refund policy has not yet been published in the knowledge base. Do not promise refunds or returns.",
+        "source": "Policy Availability"
+    },
+    {
+        "id": "KB006",
+        "category": "policy",
+        "title": "Shipping Policy",
+        "content": "Shipping charges and delivery timelines have not yet been confirmed. Do not provide unverified delivery estimates.",
+        "source": "Policy Availability"
+    },
+    {
+        "id": "KB007",
+        "category": "product_safety",
+        "title": "Ingredients and Usage",
+        "content": "Refer to verified product labels for ingredients, usage instructions and safety information. Do not invent ingredients or medical benefits.",
+        "source": "Product Information Guide"
+    }
+]
