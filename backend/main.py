@@ -2,6 +2,7 @@ from fastapi import FastAPI
 from backend.products import router as products_router
 from backend.cart import router as cart_router
 from backend.orders import router as orders_router
+from backend.support import router as support_router
 app = FastAPI(
     title="De Lotus Cosmetics API",
     description="Agentic AI E-Commerce Platform",
@@ -12,6 +13,7 @@ app = FastAPI(
 app.include_router(products_router)
 app.include_router(cart_router)
 app.include_router(orders_router)
+app.include_router(support_router)
 
 @app.get("/")
 def root():

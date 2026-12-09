@@ -82,13 +82,45 @@ def remove_product_from_cart(session_id, product_id):
     response.raise_for_status()
 
     return response.json()
-def place_order(session_id):
+def prepare_checkout(session_id):
+
+    response = httpx.post(
+        f"{BASE_URL}/api/orders/prepare",
+        headers=session_headers(session_id),
+        json={
+            "session_id": session_id
+        },
+        timeout=15.0
+    )
+
+    response.raise_for_status()
+    return response.json()
+
+
+def approve_checkout(session_id, approval_token):
+
+    response = httpx.post(
+        f"{BASE_URL}/api/orders/approve",
+        headers=session_headers(session_id),
+        json={
+            "session_id": session_id,
+            "approval_token": approval_token
+        },
+        timeout=15.0
+    )
+
+    response.raise_for_status()
+    return response.json()
+
+
+def place_order(session_id, approval_token):
 
     response = httpx.post(
         f"{BASE_URL}/api/orders/checkout",
         headers=session_headers(session_id),
         json={
-            "session_id": session_id
+            "session_id": session_id,
+            "approval_token": approval_token
         },
         timeout=15.0
     )
@@ -106,4 +138,56 @@ def get_order_history(session_id):
 
     response.raise_for_status()
 
+    return response.json()
+
+
+def create_support_ticket(session_id, customer_query):
+    response = httpx.post(
+        f"{BASE_URL}/api/support/tickets",
+        headers=session_headers(session_id),
+        json={
+            "session_id": session_id,
+            "customer_query": customer_query,
+        },
+        timeout=15.0,
+    )
+    response.raise_for_status()
+    return response.json()
+
+
+def draft_support_email(session_id, ticket_number, customer_query):
+    response = httpx.post(
+        f"{BASE_URL}/api/support/gmail/draft",
+        headers=session_headers(session_id),
+        json={
+            "session_id": session_id,
+            "ticket_number": ticket_number,
+            "customer_query": customer_query,
+        },
+        timeout=15.0,
+    )
+    response.raise_for_status()
+    return response.json()
+
+
+def send_support_email(
+    session_id,
+    ticket_number,
+    customer_query,
+    recipient,
+    approved,
+):
+    response = httpx.post(
+        f"{BASE_URL}/api/support/gmail/send",
+        headers=session_headers(session_id),
+        json={
+            "session_id": session_id,
+            "ticket_number": ticket_number,
+            "customer_query": customer_query,
+            "recipient": recipient,
+            "approved": approved,
+        },
+        timeout=15.0,
+    )
+    response.raise_for_status()
     return response.json()

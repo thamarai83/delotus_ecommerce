@@ -1,0 +1,127 @@
+- generic [ref=f1e3]:
+  - banner [ref=f1e4]:
+    - generic [ref=f1e5]: DE LOTUS COSMETICS
+    - generic [ref=f1e6]:
+      - button "AI Assistant" [ref=f1e7] [cursor=pointer]:
+        - generic [ref=f1e8]:
+          - img [aria-hidden] [ref=f1e9]:
+            - generic [aria-hidden] [ref=f1e10]: smart_toy
+          - generic [ref=f1e11]: AI Assistant
+      - button "My Orders" [ref=f1e12] [cursor=pointer]:
+        - generic [ref=f1e13]:
+          - img [aria-hidden] [ref=f1e14]:
+            - generic [aria-hidden] [ref=f1e15]: receipt_long
+          - generic [ref=f1e16]: My Orders
+      - button [ref=f1e17] [cursor=pointer]:
+        - img [aria-hidden] [ref=f1e19]:
+          - generic [aria-hidden] [ref=f1e20]: shopping_cart
+      - generic [ref=f1e21]: Cart (0)
+      - generic [ref=f1e22]: ₹0.00
+  - main [ref=f1e24]:
+    - generic [ref=f1e26]:
+      - generic [ref=f1e27]: BOTANICAL BEAUTY • THOUGHTFUL SELF-CARE
+      - generic [ref=f1e28]: Welcome to De Lotus Cosmetics
+      - generic [ref=f1e29]: Nature-inspired rituals, made to feel like you.
+      - separator [ref=f1e30]
+      - generic [ref=f1e31]: Our Products
+      - generic [ref=f1e32]:
+        - generic [ref=f1e33]:
+          - generic [ref=f1e40]: Soaps
+          - generic [ref=f1e41]: Neem Soap
+          - generic [ref=f1e42]: ₹120.00
+          - generic [ref=f1e43]: "In Stock: 48"
+          - button "Add to Cart" [ref=f1e44] [cursor=pointer]:
+            - generic [ref=f1e45]:
+              - img [aria-hidden] [ref=f1e46]:
+                - generic [aria-hidden] [ref=f1e47]: shopping_cart
+              - generic [ref=f1e48]: Add to Cart
+        - generic [ref=f1e49]:
+          - generic [ref=f1e56]: Soaps
+          - generic [ref=f1e57]: Rose Soap
+          - generic [ref=f1e58]: ₹150.00
+          - generic [ref=f1e59]: "In Stock: 39"
+          - button "Add to Cart" [ref=f1e60] [cursor=pointer]:
+            - generic [ref=f1e61]:
+              - img [aria-hidden] [ref=f1e62]:
+                - generic [aria-hidden] [ref=f1e63]: shopping_cart
+              - generic [ref=f1e64]: Add to Cart
+        - generic [ref=f1e65]:
+          - generic [ref=f1e72]: Soaps
+          - generic [ref=f1e73]: Aloe Vera Soap
+          - generic [ref=f1e74]: ₹130.00
+          - generic [ref=f1e75]: "In Stock: 30"
+          - button "Add to Cart" [ref=f1e76] [cursor=pointer]:
+            - generic [ref=f1e77]:
+              - img [aria-hidden] [ref=f1e78]:
+                - generic [aria-hidden] [ref=f1e79]: shopping_cart
+              - generic [ref=f1e80]: Add to Cart
+        - generic [ref=f1e81]:
+          - generic [ref=f1e88]: Lip Balm
+          - generic [ref=f1e89]: Strawberry Lip Balm
+          - generic [ref=f1e90]: ₹199.00
+          - generic [ref=f1e91]: "In Stock: 39"
+          - button "Add to Cart" [ref=f1e92] [cursor=pointer]:
+            - generic [ref=f1e93]:
+              - img [aria-hidden] [ref=f1e94]:
+                - generic [aria-hidden] [ref=f1e95]: shopping_cart
+              - generic [ref=f1e96]: Add to Cart
+        - generic [ref=f1e97]:
+          - generic [ref=f1e104]: Lip Balm
+          - generic [ref=f1e105]: Natural Lip Balm
+          - generic [ref=f1e106]: ₹179.00
+          - generic [ref=f1e107]: "In Stock: 50"
+          - button "Add to Cart" [ref=f1e108] [cursor=pointer]:
+            - generic [ref=f1e109]:
+              - img [aria-hidden] [ref=f1e110]:
+                - generic [aria-hidden] [ref=f1e111]: shopping_cart
+              - generic [ref=f1e112]: Add to Cart
+        - generic [ref=f1e113]:
+          - generic [ref=f1e120]: Serum
+          - generic [ref=f1e121]: Vitamin C Serum
+          - generic [ref=f1e122]: ₹499.00
+          - generic [ref=f1e123]: "In Stock: 25"
+          - button "Add to Cart" [ref=f1e124] [cursor=pointer]:
+            - generic [ref=f1e125]:
+              - img [aria-hidden] [ref=f1e126]:
+                - generic [aria-hidden] [ref=f1e127]: shopping_cart
+              - generic [ref=f1e128]: Add to Cart
+        - generic [ref=f1e129]:
+          - generic [ref=f1e136]: Serum
+          - generic [ref=f1e137]: Hair Serum
+          - generic [ref=f1e138]: ₹399.00
+          - generic [ref=f1e139]: "In Stock: 30"
+          - button "Add to Cart" [ref=f1e140] [cursor=pointer]:
+            - generic [ref=f1e141]:
+              - img [aria-hidden] [ref=f1e142]:
+                - generic [aria-hidden] [ref=f1e143]: shopping_cart
+              - generic [ref=f1e144]: Add to Cart
+        - generic [ref=f1e145]:
+          - generic [ref=f1e152]: Oils
+          - generic [ref=f1e153]: Herbal Hair Oil
+          - generic [ref=f1e154]: ₹349.00
+          - generic [ref=f1e155]: "In Stock: 38"
+          - button "Add to Cart" [ref=f1e156] [cursor=pointer]:
+            - generic [ref=f1e157]:
+              - img [aria-hidden] [ref=f1e158]:
+                - generic [aria-hidden] [ref=f1e159]: shopping_cart
+              - generic [ref=f1e160]: Add to Cart
+        - generic [ref=f1e161]:
+          - generic [ref=f1e168]: Oils
+          - generic [ref=f1e169]: Face Oil
+          - generic [ref=f1e170]: ₹449.00
+          - generic [ref=f1e171]: "In Stock: 25"
+          - button "Add to Cart" [ref=f1e172] [cursor=pointer]:
+            - generic [ref=f1e173]:
+              - img [aria-hidden] [ref=f1e174]:
+                - generic [aria-hidden] [ref=f1e175]: shopping_cart
+              - generic [ref=f1e176]: Add to Cart
+        - generic [ref=f1e177]:
+          - generic [ref=f1e184]: Oils
+          - generic [ref=f1e185]: Body Oil
+          - generic [ref=f1e186]: ₹399.00
+          - generic [ref=f1e187]: "In Stock: 30"
+          - button "Add to Cart" [ref=f1e188] [cursor=pointer]:
+            - generic [ref=f1e189]:
+              - img [aria-hidden] [ref=f1e190]:
+                - generic [aria-hidden] [ref=f1e191]: shopping_cart
+              - generic [ref=f1e192]: Add to Cart

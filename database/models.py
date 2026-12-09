@@ -79,6 +79,42 @@ class Cart(Base):
     )
 
 
+class WorkflowSession(Base):
+    __tablename__ = "workflow_sessions"
+
+    id = Column(Integer, primary_key=True)
+    session_id = Column(String(100), unique=True, nullable=False, index=True)
+    messages = Column(JSONB, default=list, nullable=False)
+    workflow_state = Column(JSONB, default=dict, nullable=False)
+    created_at = Column(
+        DateTime(timezone=True),
+        server_default=func.now(),
+        nullable=False,
+    )
+    updated_at = Column(
+        DateTime(timezone=True),
+        server_default=func.now(),
+        onupdate=func.now(),
+        nullable=False,
+    )
+
+
+class CartMutation(Base):
+    __tablename__ = "cart_mutations"
+
+    id = Column(Integer, primary_key=True)
+    idempotency_key = Column(String(128), unique=True, nullable=False)
+    session_id = Column(String(100), nullable=False, index=True)
+    operation = Column(String(30), nullable=False)
+    payload_hash = Column(String(64), nullable=False)
+    result_json = Column(JSONB, nullable=False)
+    created_at = Column(
+        DateTime(timezone=True),
+        server_default=func.now(),
+        nullable=False,
+    )
+
+
 class CartItem(Base):
     __tablename__ = "cart_items"
 
@@ -120,6 +156,43 @@ class CartItem(Base):
             name="valid_cart_quantity"
         ),
     )
+
+class OrderApproval(Base):
+    __tablename__ = "order_approvals"
+
+    id = Column(Integer, primary_key=True)
+    approval_token = Column(String(128), unique=True, nullable=False)
+    session_id = Column(String(100), nullable=False, index=True)
+    cart_snapshot = Column(JSONB, nullable=False)
+    total_amount = Column(Numeric(12, 2), nullable=False)
+    expires_at = Column(DateTime(timezone=True), nullable=False)
+    approved_at = Column(DateTime(timezone=True))
+    used_at = Column(DateTime(timezone=True))
+    status = Column(String(20), default="PENDING", nullable=False)
+
+
+class SupportTicket(Base):
+    __tablename__ = "support_tickets"
+
+    id = Column(Integer, primary_key=True)
+    ticket_number = Column(String(50), unique=True, nullable=False)
+    session_id = Column(String(100), nullable=False, index=True)
+    customer_query = Column(Text, nullable=False)
+    status = Column(String(20), default="OPEN", nullable=False)
+    gmail_status = Column(String(20), default="NOT_SENT", nullable=False)
+    gmail_message_id = Column(String(200))
+    created_at = Column(
+        DateTime(timezone=True),
+        server_default=func.now(),
+        nullable=False,
+    )
+    updated_at = Column(
+        DateTime(timezone=True),
+        server_default=func.now(),
+        onupdate=func.now(),
+        nullable=False,
+    )
+
 
 class Order(Base):
     __tablename__ = "orders"

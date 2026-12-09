@@ -1,16 +1,91 @@
+import hashlib
+import json
+from uuid import uuid4
+
 from sqlalchemy import select
 from sqlalchemy.dialects.postgresql import insert
 
 from database.connection import SessionLocal
-from database.models import Cart, CartItem, Product
+from database.models import Cart, CartItem, CartMutation, Product
 
 
-def add_to_cart(session_id: str, product_id: int, quantity: int = 1):
+def _payload_hash(payload: dict) -> str:
+    serialized = json.dumps(
+        payload,
+        sort_keys=True,
+        separators=(",", ":"),
+    )
+    return hashlib.sha256(serialized.encode("utf-8")).hexdigest()
+
+
+def _get_cached_mutation(
+    db,
+    idempotency_key: str,
+    session_id: str,
+    operation: str,
+    payload: dict,
+):
+    mutation = db.scalar(
+        select(CartMutation).where(
+            CartMutation.idempotency_key == idempotency_key
+        )
+    )
+    if mutation is None:
+        return None
+
+    if (
+        mutation.session_id != session_id
+        or mutation.operation != operation
+        or mutation.payload_hash != _payload_hash(payload)
+    ):
+        raise ValueError("Idempotency key conflict")
+
+    return dict(mutation.result_json)
+
+
+def _store_mutation(
+    db,
+    idempotency_key: str,
+    session_id: str,
+    operation: str,
+    payload: dict,
+    result: dict,
+) -> None:
+    db.add(CartMutation(
+        idempotency_key=idempotency_key,
+        session_id=session_id,
+        operation=operation,
+        payload_hash=_payload_hash(payload),
+        result_json=result,
+    ))
+
+
+def add_to_cart(
+    session_id: str,
+    product_id: int,
+    quantity: int = 1,
+    idempotency_key: str | None = None,
+):
 
     if quantity <= 0:
         raise ValueError("Quantity must be greater than zero")
 
+    idempotency_key = idempotency_key or uuid4().hex
+    payload = {
+        "product_id": product_id,
+        "quantity": quantity,
+    }
+
     with SessionLocal.begin() as db:
+        cached = _get_cached_mutation(
+            db,
+            idempotency_key,
+            session_id,
+            "add",
+            payload,
+        )
+        if cached is not None:
+            return cached
 
         product = db.scalar(
             select(Product)
@@ -62,12 +137,21 @@ def add_to_cart(session_id: str, product_id: int, quantity: int = 1):
             )
             db.add(item)
 
-        return {
+        result = {
             "message": "Product added to cart",
             "product_name": product.name,
             "quantity": new_quantity,
             "total": str(product.price * new_quantity)
         }
+        _store_mutation(
+            db,
+            idempotency_key,
+            session_id,
+            "add",
+            payload,
+            result,
+        )
+        return result
 def get_cart(session_id: str):
 
     with SessionLocal() as db:
@@ -112,15 +196,28 @@ def get_cart(session_id: str):
 def update_cart_quantity(
     session_id: str,
     product_id: int,
-    quantity: int
+    quantity: int,
+    idempotency_key: str | None = None,
 ):
 
     if quantity <= 0:
         raise ValueError("Quantity must be greater than zero")
-    if quantity <= 0:
-        raise ValueError("Quantity must be greater than zero")
+    idempotency_key = idempotency_key or uuid4().hex
+    payload = {
+        "product_id": product_id,
+        "quantity": quantity,
+    }
 
     with SessionLocal.begin() as db:
+        cached = _get_cached_mutation(
+            db,
+            idempotency_key,
+            session_id,
+            "update",
+            payload,
+        )
+        if cached is not None:
+            return cached
 
         product = db.scalar(
             select(Product)
@@ -158,14 +255,43 @@ def update_cart_quantity(
 
         item.quantity = quantity
 
-        return {
+        result = {
             "message": "Quantity updated successfully",
             "quantity": quantity,
             "subtotal": str(product.price * quantity)
         }
-def remove_from_cart(session_id: str, product_id: int):
+        _store_mutation(
+            db,
+            idempotency_key,
+            session_id,
+            "update",
+            payload,
+            result,
+        )
+        return result
+
+
+def remove_from_cart(
+    session_id: str,
+    product_id: int,
+    idempotency_key: str | None = None,
+):
+
+    idempotency_key = idempotency_key or uuid4().hex
+    payload = {
+        "product_id": product_id,
+    }
 
     with SessionLocal.begin() as db:
+        cached = _get_cached_mutation(
+            db,
+            idempotency_key,
+            session_id,
+            "remove",
+            payload,
+        )
+        if cached is not None:
+            return cached
 
         cart = db.scalar(
             select(Cart)
@@ -188,8 +314,17 @@ def remove_from_cart(session_id: str, product_id: int):
 
         db.delete(item)
 
-        return {
+        result = {
             "message": "Product removed successfully",
             "product_id": product_id
         }
+        _store_mutation(
+            db,
+            idempotency_key,
+            session_id,
+            "remove",
+            payload,
+            result,
+        )
+        return result
     

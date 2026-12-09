@@ -93,9 +93,54 @@ def create_agents(session_id: str):
         max_iter=5
     )
 
+    query_agent = Agent(
+        role="Query and Intent Agent",
+        goal="Convert customer text into a validated typed query plan",
+        backstory=(
+            "You classify ecommerce requests without executing mutations. "
+            "Extract only supported intents, filters and quantities."
+        ),
+        tools=[],
+        llm=llm,
+        verbose=True,
+        allow_delegation=False,
+        max_iter=3
+    )
+
+    master_agent = Agent(
+        role="Master Orchestrator",
+        goal="Create a bounded, typed plan and coordinate authorized agents",
+        backstory=(
+            "You choose agents and stop conditions without bypassing service "
+            "authorization or deterministic validation."
+        ),
+        tools=[],
+        llm=llm,
+        verbose=True,
+        allow_delegation=False,
+        max_iter=3
+    )
+
+    reviewer_agent = Agent(
+        role="Workflow Reviewer",
+        goal="Verify grounding, authorization and completed workflow state",
+        backstory=(
+            "You review final results for verified evidence. "
+            "Never approve invented prices, stock, order state or policies."
+        ),
+        tools=[],
+        llm=llm,
+        verbose=True,
+        allow_delegation=False,
+        max_iter=3
+    )
+
     return {
         "beauty": beauty_agent,
         "cart": cart_agent,
         "order": order_agent,
-        "support": support_agent
+        "support": support_agent,
+        "query": query_agent,
+        "master": master_agent,
+        "reviewer": reviewer_agent,
     }

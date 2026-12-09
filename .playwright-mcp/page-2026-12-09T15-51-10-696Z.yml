@@ -1,0 +1,33 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e3]:
+    - banner [ref=e4]:
+      - generic [ref=e5]: DE LOTUS COSMETICS
+      - generic [ref=e6]:
+        - button "AI Assistant" [ref=e7] [cursor=pointer]:
+          - generic [ref=e8]:
+            - img [aria-hidden] [ref=e9]:
+              - generic [aria-hidden] [ref=e10]: smart_toy
+            - generic [ref=e11]: AI Assistant
+        - button "My Orders" [ref=e12] [cursor=pointer]:
+          - generic [ref=e13]:
+            - img [aria-hidden] [ref=e14]:
+              - generic [aria-hidden] [ref=e15]: receipt_long
+            - generic [ref=e16]: My Orders
+        - button [ref=e17] [cursor=pointer]:
+          - img [aria-hidden] [ref=e19]:
+            - generic [aria-hidden] [ref=e20]: shopping_cart
+        - generic [ref=e21]: Cart (0)
+        - generic [ref=e22]: ₹0.00
+    - main [ref=e24]:
+      - generic [ref=e26]:
+        - generic [ref=e27]: BOTANICAL BEAUTY • THOUGHTFUL SELF-CARE
+        - generic [ref=e28]: Welcome to De Lotus Cosmetics
+        - generic [ref=e29]: Nature-inspired rituals, made to feel like you.
+        - separator [ref=e30]
+        - generic [ref=e31]: Our Products
+        - generic [ref=e32]: Unable to load products
+  - alert [ref=e34]:
+    - generic [ref=e36]:
+      - img [aria-hidden] [ref=e37]:
+        - generic [aria-hidden] [ref=e38]: warning
+      - generic [ref=e39]: Unable to restore cart
